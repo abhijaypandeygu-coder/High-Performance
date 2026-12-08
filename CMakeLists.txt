@@ -1061,3 +1061,74 @@ if(LOB_BUILD_BENCHMARKS)
             benchmark::benchmark
     )
 endif()
+
+# ==============================================================================
+# M04.02 | Market Order Handling
+# ==============================================================================
+add_library(lob_matching_market_order STATIC
+    src/matching_engine/market_order_handling/market_order_handler.cpp
+)
+target_link_libraries(lob_matching_market_order
+    PUBLIC
+        lob_matching_limit_order
+)
+
+if(LOB_BUILD_TESTS)
+    add_executable(lob_market_order_unit_tests
+        tests/matching_engine/market_order_handling/test_market_order_execution.cpp
+        tests/matching_engine/market_order_handling/test_randomized_market_orders.cpp
+    )
+    target_link_libraries(lob_market_order_unit_tests
+        PRIVATE
+            lob_matching_market_order
+            GTest::gtest_main
+    )
+    add_test(NAME lob_market_order_unit_tests COMMAND lob_market_order_unit_tests)
+endif()
+
+if(LOB_BUILD_BENCHMARKS)
+    add_executable(lob_market_order_benchmarks
+        benchmarks/matching_engine/market_order_handling/benchmark_market_order_handling.cpp
+    )
+    target_link_libraries(lob_market_order_benchmarks
+        PRIVATE
+            lob_matching_market_order
+            benchmark::benchmark
+    )
+endif()
+
+# ==============================================================================
+# M04.03 | Price-Time Priority
+# ==============================================================================
+add_library(lob_matching_priority STATIC
+    src/matching_engine/price_time_priority/order_priority_policy.cpp
+    src/matching_engine/price_time_priority/order_priority_engine.cpp
+)
+target_link_libraries(lob_matching_priority
+    PUBLIC
+        lob_matching_market_order
+)
+
+if(LOB_BUILD_TESTS)
+    add_executable(lob_priority_unit_tests
+        tests/matching_engine/price_time_priority/test_price_time_priority.cpp
+        tests/matching_engine/price_time_priority/test_priority_determinism_and_integration.cpp
+    )
+    target_link_libraries(lob_priority_unit_tests
+        PRIVATE
+            lob_matching_priority
+            GTest::gtest_main
+    )
+    add_test(NAME lob_priority_unit_tests COMMAND lob_priority_unit_tests)
+endif()
+
+if(LOB_BUILD_BENCHMARKS)
+    add_executable(lob_priority_benchmarks
+        benchmarks/matching_engine/price_time_priority/benchmark_price_time_priority.cpp
+    )
+    target_link_libraries(lob_priority_benchmarks
+        PRIVATE
+            lob_matching_priority
+            benchmark::benchmark
+    )
+endif()
