@@ -1026,3 +1026,38 @@ if(LOB_BUILD_BENCHMARKS)
             benchmark::benchmark
     )
 endif()
+
+# ==============================================================================
+# M04.01 | Limit Order Matching
+# ==============================================================================
+add_library(lob_matching_limit_order STATIC
+    src/matching_engine/limit_order_matching/limit_order_matcher.cpp
+)
+target_link_libraries(lob_matching_limit_order
+    PUBLIC
+        lob_order_book_validation
+)
+
+if(LOB_BUILD_TESTS)
+    add_executable(lob_limit_matching_unit_tests
+        tests/matching_engine/limit_order_matching/test_limit_order_matching.cpp
+        tests/matching_engine/limit_order_matching/test_randomized_limit_matching.cpp
+    )
+    target_link_libraries(lob_limit_matching_unit_tests
+        PRIVATE
+            lob_matching_limit_order
+            GTest::gtest_main
+    )
+    add_test(NAME lob_limit_matching_unit_tests COMMAND lob_limit_matching_unit_tests)
+endif()
+
+if(LOB_BUILD_BENCHMARKS)
+    add_executable(lob_limit_matching_benchmarks
+        benchmarks/matching_engine/limit_order_matching/benchmark_limit_order_matching.cpp
+    )
+    target_link_libraries(lob_limit_matching_benchmarks
+        PRIVATE
+            lob_matching_limit_order
+            benchmark::benchmark
+    )
+endif()

@@ -46,6 +46,9 @@ public:
     std::size_t active_order_count() const noexcept { return index_.active_count(); }
     const VenuePriorityPolicy& policy() const noexcept { return policy_; }
     const OrderIndex& index() const noexcept { return index_; }
+    std::optional<OrderHandle> handle_for(core::OrderId order_id) const noexcept {
+        return index_.handle_for(order_id);
+    }
     void swap_index(OrderQueueManager& other) noexcept { index_.swap(other.index_); }
 
 private:

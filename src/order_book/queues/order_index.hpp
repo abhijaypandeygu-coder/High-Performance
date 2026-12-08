@@ -37,6 +37,10 @@ public:
 
     /// Checks whether an order_id is currently active.
     bool contains(core::OrderId order_id) const noexcept;
+    std::optional<OrderHandle> handle_for(core::OrderId order_id) const noexcept {
+        auto it = active_.find(order_id);
+        return it == active_.end() ? std::nullopt : std::optional<OrderHandle>{it->second.handle};
+    }
 
     /// Removes and invalidates an active handle.
     OrderQueueError unregister_order(OrderHandle handle);
