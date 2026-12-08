@@ -1132,3 +1132,38 @@ if(LOB_BUILD_BENCHMARKS)
             benchmark::benchmark
     )
 endif()
+
+# ==============================================================================
+# M04.04 | Partial & Multi-Fill Execution
+# ==============================================================================
+add_library(lob_matching_fill_accounting STATIC
+    src/matching_engine/fill_accounting/execution_accounting_engine.cpp
+)
+target_link_libraries(lob_matching_fill_accounting
+    PUBLIC
+        lob_matching_priority
+)
+
+if(LOB_BUILD_TESTS)
+    add_executable(lob_fill_accounting_unit_tests
+        tests/matching_engine/fill_accounting/test_fill_accounting.cpp
+        tests/matching_engine/fill_accounting/test_randomized_fill_accounting.cpp
+    )
+    target_link_libraries(lob_fill_accounting_unit_tests
+        PRIVATE
+            lob_matching_fill_accounting
+            GTest::gtest_main
+    )
+    add_test(NAME lob_fill_accounting_unit_tests COMMAND lob_fill_accounting_unit_tests)
+endif()
+
+if(LOB_BUILD_BENCHMARKS)
+    add_executable(lob_fill_accounting_benchmarks
+        benchmarks/matching_engine/fill_accounting/benchmark_fill_accounting.cpp
+    )
+    target_link_libraries(lob_fill_accounting_benchmarks
+        PRIVATE
+            lob_matching_fill_accounting
+            benchmark::benchmark
+    )
+endif()
