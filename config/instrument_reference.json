@@ -1,0 +1,99 @@
+{
+  "catalog_version": "1.0.0",
+  "instruments": [
+    {
+      "instrument_id": "EQ_NSE_RELIANCE",
+      "venue_id": "NSE",
+      "symbol": "RELIANCE",
+      "asset_class": "EQUITY",
+      "instrument_type": "SPOT",
+      "currency": "INR",
+      "tick_size": "0.05",
+      "quantity_unit": "shares",
+      "quantity_scale": 0,
+      "lot_size": "1",
+      "minimum_quantity_increment": 1,
+      "contract_multiplier": "1",
+      "require_positive_price": true,
+      "allow_fractional_quantity": false,
+      "valid_from_ns": 1704067200000000000,
+      "metadata_version": "2024.01.01",
+      "aliases": [
+        {
+          "alias_symbol": "RELIANCE.NS",
+          "source_id": "csv_historical_01",
+          "provider_id": "csv_dataset",
+          "exchange_id": "NSE"
+        },
+        {
+          "alias_symbol": "RELIANCE-EQ",
+          "source_id": "kite_live_01",
+          "provider_id": "kite_connect",
+          "exchange_id": "NSE"
+        },
+        {
+          "alias_symbol": "RELIANCE",
+          "exchange_id": "NSE"
+        },
+        {
+          "alias_symbol": "RELIANCE"
+        }
+      ]
+    },
+    {
+      "instrument_id": "EQ_NASDAQ_AAPL",
+      "venue_id": "NASDAQ",
+      "symbol": "AAPL",
+      "asset_class": "EQUITY",
+      "instrument_type": "SPOT",
+      "currency": "USD",
+      "tick_size": "0.01",
+      "quantity_unit": "shares",
+      "quantity_scale": 0,
+      "lot_size": "1",
+      "minimum_quantity_increment": 1,
+      "contract_multiplier": "1",
+      "require_positive_price": true,
+      "allow_fractional_quantity": false,
+      "valid_from_ns": 1704067200000000000,
+      "metadata_version": "2024.01.01",
+      "aliases": [
+        {
+          "alias_symbol": "AAPL",
+          "source_id": "parquet_historical_01",
+          "provider_id": "databento",
+          "exchange_id": "NASDAQ"
+        },
+        {
+          "alias_symbol": "AAPL"
+        }
+      ]
+    },
+    {
+      "instrument_id": "FUT_CME_ES_202506",
+      "venue_id": "CME",
+      "symbol": "ESM25",
+      "asset_class": "INDEX_FUTURE",
+      "instrument_type": "FUTURE",
+      "currency": "USD",
+      "tick_size": "0.25",
+      "quantity_unit": "contracts",
+      "quantity_scale": 0,
+      "lot_size": "1",
+      "minimum_quantity_increment": 1,
+      "contract_multiplier": "50",
+      "require_positive_price": true,
+      "allow_fractional_quantity": false,
+      "expiry": "2025-06-20",
+      "valid_from_ns": 1704067200000000000,
+      "valid_to_ns": 1750464000000000000,
+      "metadata_version": "2025.01.01",
+      "aliases": [
+        {
+          "alias_symbol": "ESM25",
+          "exchange_id": "CME"
+        }
+      ]
+    }
+  ]
+}

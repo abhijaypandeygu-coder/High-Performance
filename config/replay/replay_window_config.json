@@ -1,0 +1,23 @@
+{
+  "config_version": "1.0.0",
+  "timestamp_field": "Exchange",
+  "replay_start": "2026-01-15T09:30:00Z",
+  "replay_end": "2026-01-15T16:00:00Z",
+  "inclusive_start": true,
+  "inclusive_end": true,
+  "instrument_filter_mode": "Include",
+  "instrument_ids": ["AAPL", "MSFT"],
+  "source_filter_mode": "All",
+  "source_ids": [],
+  "event_type_filter_mode": "Include",
+  "event_types": ["AddOrder", "CancelOrder", "ModifyOrder", "Trade"],
+  "unknown_instrument_policy": "ExcludeAndReport",
+  "unknown_source_policy": "ExcludeAndReport",
+  "missing_timestamp_policy": "ExcludeAndReport",
+  "interval_mode": "FixedDuration",
+  "interval_duration_value": 60,
+  "interval_duration_unit": "Seconds",
+  "custom_windows": [],
+  "fail_on_empty_selection": false,
+  "detect_unordered_input": true
+}

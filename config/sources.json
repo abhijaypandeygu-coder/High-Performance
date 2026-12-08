@@ -1,0 +1,72 @@
+{
+  "sources": [
+    {
+      "source_id": "csv_historical_01",
+      "type": "csv",
+      "name": "NSE L3 Historical CSV",
+      "enabled": true,
+      "path": "./data/csv/sample_l3_events.csv",
+      "batch_size": 10000,
+      "priority": 10,
+      "instrument_mapping": "./config/instruments.json",
+      "error_policy": "quarantine_and_continue",
+      "column_mapping": {
+        "timestamp": "timestamp",
+        "instrument": "symbol",
+        "price": "price",
+        "quantity": "quantity",
+        "side": "side",
+        "event_type": "event_type",
+        "order_id": "order_id",
+        "sequence": "sequence"
+      },
+      "csv": {
+        "delimiter": ",",
+        "quote_char": "\"",
+        "has_header": true,
+        "encoding": "utf-8"
+      }
+    },
+    {
+      "source_id": "parquet_historical_01",
+      "type": "parquet",
+      "name": "Parquet Historical Dataset",
+      "enabled": false,
+      "path": "./data/parquet/sample_l3_events.parquet",
+      "batch_size": 50000,
+      "priority": 20,
+      "instrument_mapping": "./config/instruments.json"
+    },
+    {
+      "source_id": "synthetic_test_01",
+      "type": "synthetic",
+      "name": "Deterministic Synthetic LOB Events",
+      "enabled": true,
+      "batch_size": 5000,
+      "priority": 30,
+      "synthetic": {
+        "seed": 12345,
+        "event_count": 1000,
+        "scenario": "normal",
+        "instrument": "RELIANCE",
+        "initial_price_ticks": 49000,
+        "tick_size": 0.05,
+        "lot_size": 1
+      }
+    },
+    {
+      "source_id": "mock_provider_01",
+      "type": "provider",
+      "name": "Mock L2 Provider",
+      "enabled": false,
+      "batch_size": 1000,
+      "priority": 40,
+      "instruments": ["RELIANCE", "AAPL"],
+      "provider": {
+        "provider_name": "mock_l2",
+        "streaming": false,
+        "rate_limit_per_sec": 20
+      }
+    }
+  ]
+}

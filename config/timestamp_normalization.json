@@ -1,0 +1,68 @@
+{
+  "timestamp_normalization": {
+    "config_version": "1.0.0",
+    "canonical_unit": "nanoseconds",
+    "canonical_timezone": "UTC",
+    "capture_local_ingestion_time": true,
+    "preserve_original_timestamp": true,
+    "record_transformation_history": true
+  },
+  "sources": {
+    "csv_historical_01": {
+      "exchange_timestamp": {
+        "enabled": true,
+        "field": "timestamp",
+        "unit": "nanoseconds",
+        "format": "epoch_numeric",
+        "timezone": "UTC",
+        "required": true
+      },
+      "receive_timestamp": {
+        "enabled": false,
+        "required": false
+      }
+    },
+    "csv_india_01": {
+      "exchange_timestamp": {
+        "enabled": true,
+        "field": "exchange_time",
+        "format": "ISO8601",
+        "timezone": "Asia/Kolkata",
+        "required": true
+      },
+      "receive_timestamp": {
+        "enabled": false,
+        "required": false
+      }
+    },
+    "mock_provider_01": {
+      "exchange_timestamp": {
+        "enabled": true,
+        "field": "event_timestamp",
+        "unit": "nanoseconds",
+        "format": "epoch_numeric",
+        "timezone": "UTC",
+        "required": true
+      },
+      "receive_timestamp": {
+        "enabled": true,
+        "field": "receive_timestamp",
+        "unit": "nanoseconds",
+        "format": "epoch_numeric",
+        "timezone": "UTC",
+        "semantics": "provider_gateway_receive",
+        "required": false
+      }
+    }
+  },
+  "consistency": {
+    "max_future_skew_ms": 1000,
+    "max_observed_delivery_delay_ms": 5000,
+    "min_valid_epoch_sec": 946684800,
+    "negative_delay_policy": "warn",
+    "future_skew_policy": "error",
+    "ambiguous_timezone_policy": "reject",
+    "allow_negative_epoch": false,
+    "clock_offset_ns": 0
+  }
+}

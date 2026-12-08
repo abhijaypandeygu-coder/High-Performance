@@ -1,0 +1,13 @@
+{
+  "error_policy": "QuarantineAndContinue",
+  "back_pressure_policy": "Block",
+  "execution_mode": "Synchronous",
+  "high_watermark_queue_depth": 1024,
+  "low_watermark_queue_depth": 256,
+  "max_handler_execution_ns": 50000000,
+  "allow_unhandled_events": true,
+  "enable_validation": true,
+  "quarantine_directory": "data/quarantine/dispatch",
+  "run_id": "default_dispatch_run",
+  "fail_on_duplicate_handler_id": true
+}

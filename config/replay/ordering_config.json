@@ -1,0 +1,32 @@
+{
+  "config_version": "1.0.0",
+  "mode": "SequenceFirst",
+  "primary_timestamp_field": "Exchange",
+  "fallback_timestamp_fields": ["Receive", "Ingestion"],
+  "sequence_scope_mode": "PerSourceInstrument",
+  "missing_timestamp_policy": "Fallback",
+  "missing_sequence_policy": "Fallback",
+  "unknown_source_policy": "Reject",
+  "default_unknown_source_priority": 1000,
+  "allow_negative_priorities": false,
+  "allow_equal_priorities": true,
+  "detect_timestamp_regression": true,
+  "detect_sequence_regression": true,
+  "detect_duplicate_sequence": true,
+  "detect_duplicate_ordering_key": true,
+  "fail_on_cross_source_sequence_conflict": false,
+  "source_priorities": {
+    "itch_primary": 1,
+    "itch_backup": 2,
+    "ouch_drop": 3
+  },
+  "tie_breakers": [
+    "SourcePriority",
+    "SourceId",
+    "SourceSequence",
+    "SessionId",
+    "InstrumentId",
+    "SourceRecordId",
+    "StableInputOrdinal"
+  ]
+}

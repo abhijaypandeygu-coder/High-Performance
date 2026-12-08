@@ -1,0 +1,244 @@
+{
+  "config_version": "1.0.0",
+  "profiles": [
+    {
+      "profile_id": "default_canonical_l3",
+      "version": "1.0.0",
+      "source_id": "",
+      "provider_id": "",
+      "feed_id": "",
+      "case_insensitive_matching": true,
+      "allow_aggregate_add_orders": false,
+      "is_l3_feed": true,
+      "event_actions": {
+        "ADD": "AddOrder",
+        "NEW": "AddOrder",
+        "INSERT": "AddOrder",
+        "ADD_ORDER": "AddOrder",
+        "CANCEL": "CancelOrder",
+        "DELETE": "CancelOrder",
+        "REMOVE": "CancelOrder",
+        "CANCEL_ORDER": "CancelOrder",
+        "MODIFY": "ModifyOrder",
+        "UPDATE": "ModifyOrder",
+        "REPLACE": "ModifyOrder",
+        "MODIFY_ORDER": "ModifyOrder",
+        "TRADE": "Trade",
+        "EXECUTION": "Trade",
+        "FILL": "Trade",
+        "SNAPSHOT": "DepthSnapshot",
+        "DEPTH_SNAPSHOT": "DepthSnapshot",
+        "DEPTH_UPDATE": "DepthSnapshot"
+      },
+      "side_mapping": {
+        "BUY": "Buy",
+        "B": "Buy",
+        "BID": "Buy",
+        "1": "Buy",
+        "SELL": "Sell",
+        "S": "Sell",
+        "ASK": "Sell",
+        "OFFER": "Sell",
+        "2": "Sell"
+      },
+      "book_side_mapping": {
+        "BID": "Buy",
+        "BUY": "Buy",
+        "B": "Buy",
+        "ASK": "Sell",
+        "OFFER": "Sell",
+        "SELL": "Sell",
+        "S": "Sell"
+      },
+      "aggressor_side_mapping": {
+        "BUY": "BuyerInitiated",
+        "B": "BuyerInitiated",
+        "BUYER": "BuyerInitiated",
+        "BUYER_INITIATED": "BuyerInitiated",
+        "SELL": "SellerInitiated",
+        "S": "SellerInitiated",
+        "SELLER": "SellerInitiated",
+        "SELLER_INITIATED": "SellerInitiated",
+        "UNKNOWN": "Unknown",
+        "NONE": "Unknown",
+        "N": "Unknown"
+      },
+      "trade_condition_mapping": {
+        "REGULAR": "Regular",
+        "REG": "Regular",
+        "AUCTION": "Auction",
+        "CROSS": "Cross",
+        "BLOCK": "Block",
+        "SPECIAL": "SpecialCondition",
+        "CORRECTION": "Correction",
+        "CANCELLATION": "Cancellation",
+        "BUST": "Cancellation"
+      },
+      "cancellation_semantics_mapping": {
+        "FULL": "Full",
+        "DELETE": "Full",
+        "PARTIAL": "Partial",
+        "REDUCE": "Partial",
+        "LEVEL_REDUCTION": "LevelReduction"
+      },
+      "modification_semantics_mapping": {
+        "IN_PLACE": "InPlace",
+        "CANCEL_REPLACE": "CancelReplace",
+        "PRIORITY_LOSING": "PriorityLosing",
+        "PROVIDER_SPECIFIC": "ProviderSpecific"
+      },
+      "price_config": {
+        "representation": "DecimalString",
+        "scale": 0,
+        "policy": "StrictGrid",
+        "max_decimal_places": 12,
+        "allow_negative_prices": false
+      },
+      "quantity_config": {
+        "representation": "Integer",
+        "scale": 0,
+        "policy": "StrictGrid",
+        "apply_contract_multiplier": false,
+        "allow_zero_quantity_on_cancel": true
+      }
+    },
+    {
+      "profile_id": "csv_historical_nse_l3",
+      "version": "1.0.0",
+      "source_id": "csv_historical_01",
+      "provider_id": "",
+      "feed_id": "",
+      "case_insensitive_matching": true,
+      "allow_aggregate_add_orders": false,
+      "is_l3_feed": true,
+      "event_actions": {
+        "ADD": "AddOrder",
+        "NEW": "AddOrder",
+        "CANCEL": "CancelOrder",
+        "DELETE": "CancelOrder",
+        "MODIFY": "ModifyOrder",
+        "REPLACE": "ModifyOrder",
+        "TRADE": "Trade",
+        "SNAPSHOT": "DepthSnapshot"
+      },
+      "side_mapping": {
+        "BUY": "Buy",
+        "B": "Buy",
+        "BID": "Buy",
+        "SELL": "Sell",
+        "S": "Sell",
+        "ASK": "Sell"
+      },
+      "aggressor_side_mapping": {
+        "BUY": "BuyerInitiated",
+        "B": "BuyerInitiated",
+        "SELL": "SellerInitiated",
+        "S": "SellerInitiated",
+        "UNKNOWN": "Unknown"
+      },
+      "trade_condition_mapping": {
+        "REGULAR": "Regular",
+        "AUCTION": "Auction",
+        "CORRECTION": "Correction",
+        "CANCELLATION": "Cancellation"
+      },
+      "price_config": {
+        "representation": "DecimalString",
+        "scale": 0,
+        "policy": "StrictGrid",
+        "max_decimal_places": 4,
+        "allow_negative_prices": false
+      },
+      "quantity_config": {
+        "representation": "Integer",
+        "scale": 0,
+        "policy": "StrictGrid",
+        "apply_contract_multiplier": false,
+        "allow_zero_quantity_on_cancel": true
+      }
+    },
+    {
+      "profile_id": "synthetic_lob_l3",
+      "version": "1.0.0",
+      "source_id": "synthetic_test_01",
+      "provider_id": "",
+      "feed_id": "",
+      "case_insensitive_matching": true,
+      "allow_aggregate_add_orders": false,
+      "is_l3_feed": true,
+      "event_actions": {
+        "ADD": "AddOrder",
+        "CANCEL": "CancelOrder",
+        "MODIFY": "ModifyOrder",
+        "TRADE": "Trade",
+        "SNAPSHOT": "DepthSnapshot"
+      },
+      "side_mapping": {
+        "BUY": "Buy",
+        "B": "Buy",
+        "SELL": "Sell",
+        "S": "Sell"
+      },
+      "aggressor_side_mapping": {
+        "BUY": "BuyerInitiated",
+        "SELL": "SellerInitiated",
+        "UNKNOWN": "Unknown"
+      },
+      "price_config": {
+        "representation": "DecimalString",
+        "scale": 0,
+        "policy": "StrictGrid",
+        "max_decimal_places": 4,
+        "allow_negative_prices": false
+      },
+      "quantity_config": {
+        "representation": "Integer",
+        "scale": 0,
+        "policy": "StrictGrid",
+        "apply_contract_multiplier": false,
+        "allow_zero_quantity_on_cancel": true
+      }
+    },
+    {
+      "profile_id": "mock_provider_l2",
+      "version": "1.0.0",
+      "source_id": "mock_provider_01",
+      "provider_id": "mock_l2",
+      "feed_id": "",
+      "case_insensitive_matching": true,
+      "allow_aggregate_add_orders": true,
+      "is_l3_feed": false,
+      "event_actions": {
+        "SNAPSHOT": "DepthSnapshot",
+        "DEPTH_SNAPSHOT": "DepthSnapshot",
+        "DEPTH_UPDATE": "DepthSnapshot",
+        "TRADE": "Trade"
+      },
+      "side_mapping": {
+        "BID": "Buy",
+        "BUY": "Buy",
+        "ASK": "Sell",
+        "SELL": "Sell"
+      },
+      "aggressor_side_mapping": {
+        "BUYER_INITIATED": "BuyerInitiated",
+        "SELLER_INITIATED": "SellerInitiated",
+        "UNKNOWN": "Unknown"
+      },
+      "price_config": {
+        "representation": "DecimalString",
+        "scale": 0,
+        "policy": "StrictGrid",
+        "max_decimal_places": 4,
+        "allow_negative_prices": false
+      },
+      "quantity_config": {
+        "representation": "Integer",
+        "scale": 0,
+        "policy": "StrictGrid",
+        "apply_contract_multiplier": false,
+        "allow_zero_quantity_on_cancel": true
+      }
+    }
+  ]
+}

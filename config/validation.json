@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "validation": {
+    "required_fields": true,
+    "data_types": true,
+    "price_range": true,
+    "quantity_range": true,
+    "side_validation": true,
+    "event_action_validation": true,
+    "tick_size_validation": true,
+    "lot_size_validation": true,
+    "cross_field_validation": true
+  },
+  "policies": {
+    "unknown_event_action": "reject",
+    "unknown_side": "reject",
+    "missing_tick_size": "reject",
+    "missing_lot_size": "reject",
+    "malformed_record": "quarantine",
+    "collect_all_errors": true,
+    "require_internal_instrument_id": false,
+    "case_sensitive_aliases": false
+  },
+  "accepted_timestamp_formats": [
+    "unix_nanoseconds",
+    "unix_microseconds",
+    "unix_milliseconds",
+    "unix_seconds"
+  ],
+  "quarantine": {
+    "enabled": true,
+    "format": "jsonl",
+    "path": "./data/quarantine/",
+    "preserve_raw_record": true,
+    "retention_days": 90
+  }
+}

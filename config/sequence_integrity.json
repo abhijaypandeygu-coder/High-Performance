@@ -1,0 +1,51 @@
+{
+  "sequence_integrity": {
+    "config_version": "1.0.0",
+    "enabled": true
+  },
+  "default_policy": {
+    "enabled": true,
+    "numeric_type": "uint64",
+    "sequence_field": "source_sequence",
+    "allow_metadata_fallback": true,
+    "required": true,
+    "expected_step": 1,
+    "allow_synthetic_sequence": false,
+    "allow_wraparound": false,
+    "scope_dimensions": ["source", "instrument"],
+    "venue_metadata_field": "venue",
+    "channel_metadata_field": "channel",
+    "session_metadata_field": "session_id",
+    "partition_metadata_field": "partition",
+    "prefer_internal_instrument_id": true,
+    "burst_gap_threshold": 5,
+    "large_gap_threshold": 100,
+    "catastrophic_gap_threshold": 10000,
+    "duplicate_window_size": 1024,
+    "reorder_window_size": 64,
+    "missing_sequence_disposition": "quarantine",
+    "malformed_sequence_disposition": "quarantine",
+    "duplicate_disposition": "exclude",
+    "conflicting_duplicate_disposition": "quarantine",
+    "out_of_order_disposition": "accept_and_flag",
+    "gap_disposition": "accept_and_flag"
+  },
+  "sources": {
+    "csv_historical_01": {
+      "numeric_type": "uint64",
+      "sequence_field": "source_sequence",
+      "required": true,
+      "scope_dimensions": ["source", "instrument"]
+    },
+    "mock_provider_01": {
+      "numeric_type": "uint32",
+      "sequence_field": "feed_seq",
+      "allow_metadata_fallback": true,
+      "allow_wraparound": true,
+      "scope_dimensions": ["source", "venue", "channel", "instrument"],
+      "burst_gap_threshold": 10,
+      "large_gap_threshold": 250,
+      "catastrophic_gap_threshold": 5000
+    }
+  }
+}

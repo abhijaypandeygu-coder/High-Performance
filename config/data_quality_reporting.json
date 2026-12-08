@@ -1,0 +1,27 @@
+{
+  "data_quality_reporting": {
+    "enabled": true,
+    "reports": {
+      "record_counts": true,
+      "sequence_gaps": true,
+      "duplicates": true,
+      "timestamp_anomalies": true,
+      "source_coverage": true,
+      "configuration_tracking": true,
+      "dataset_metadata": true
+    },
+    "aggregation": {
+      "by_source": true,
+      "by_instrument": true,
+      "by_feed": true,
+      "by_event_type": true,
+      "by_ingestion_run": true
+    },
+    "dataset_manifest": {
+      "format": "json",
+      "checksum_algorithm": "sha256",
+      "include_file_metadata": true,
+      "include_configuration_fingerprint": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "source_id": "synthetic_test_01",
+  "type": "synthetic",
+  "enabled": true,
+  "batch_size": 5000,
+  "seed": 12345,
+  "event_count": 100000,
+  "scenario": "normal",
+  "instrument": "RELIANCE",
+  "initial_price_ticks": 49000,
+  "tick_size": 0.05,
+  "lot_size": 1,
+  "spread_ticks": 2,
+  "buy_ratio": 0.5,
+  "volatility": 0.001,
+  "arrival_rate_per_sec": 2000.0,
+  "session_duration_sec": 60.0
+}

@@ -1,0 +1,53 @@
+{
+  "rule_version": "1.0.0",
+  "rules": [
+    {
+      "instrument_id": "EQ_NSE_RELIANCE",
+      "asset_class": "EQUITY",
+      "tick_size": "0.05",
+      "lot_size": "1",
+      "min_price": "1.00",
+      "max_price": "100000.00",
+      "min_quantity": "1",
+      "max_quantity": "10000000",
+      "require_positive_price": true,
+      "allow_fractional_quantity": false,
+      "max_price_precision": 4,
+      "max_quantity_precision": 0
+    },
+    {
+      "instrument_id": "EQ_NASDAQ_AAPL",
+      "asset_class": "EQUITY",
+      "tick_size": "0.01",
+      "lot_size": "1",
+      "min_price": "0.01",
+      "max_price": "100000.00",
+      "min_quantity": "1",
+      "max_quantity": "10000000",
+      "require_positive_price": true,
+      "allow_fractional_quantity": false,
+      "max_price_precision": 4,
+      "max_quantity_precision": 0
+    },
+    {
+      "instrument_id": "RELIANCE",
+      "asset_class": "EQUITY",
+      "tick_size": "0.05",
+      "lot_size": "1",
+      "min_price": "1.00",
+      "max_price": "100000.00",
+      "require_positive_price": true,
+      "allow_fractional_quantity": false
+    },
+    {
+      "instrument_id": "AAPL",
+      "asset_class": "EQUITY",
+      "tick_size": "0.01",
+      "lot_size": "1",
+      "min_price": "0.01",
+      "max_price": "100000.00",
+      "require_positive_price": true,
+      "allow_fractional_quantity": false
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "events": [
+    {
+      "action": "ADD",
+      "instrument": "required",
+      "timestamp": "required",
+      "side": "required",
+      "price": "required",
+      "quantity": "required",
+      "order_id": "optional",
+      "sequence": "optional",
+      "require_positive_quantity": true,
+      "enforce_lot_size": true,
+      "enforce_tick_size": true
+    },
+    {
+      "action": "CANCEL",
+      "instrument": "required",
+      "timestamp": "required",
+      "side": "conditional",
+      "price": "conditional",
+      "quantity": "required",
+      "order_id": "optional",
+      "sequence": "optional",
+      "require_positive_quantity": false,
+      "enforce_lot_size": true,
+      "enforce_tick_size": true
+    },
+    {
+      "action": "MODIFY",
+      "instrument": "required",
+      "timestamp": "required",
+      "side": "conditional",
+      "price": "required",
+      "quantity": "required",
+      "order_id": "optional",
+      "sequence": "optional",
+      "require_positive_quantity": true,
+      "enforce_lot_size": true,
+      "enforce_tick_size": true
+    },
+    {
+      "action": "TRADE",
+      "instrument": "required",
+      "timestamp": "required",
+      "side": "conditional",
+      "price": "required",
+      "quantity": "required",
+      "order_id": "optional",
+      "sequence": "optional",
+      "require_positive_quantity": true,
+      "enforce_lot_size": false,
+      "enforce_tick_size": true
+    },
+    {
+      "action": "SNAPSHOT",
+      "instrument": "required",
+      "timestamp": "required",
+      "side": "required",
+      "price": "required",
+      "quantity": "required",
+      "order_id": "optional",
+      "sequence": "optional",
+      "require_positive_quantity": true,
+      "enforce_lot_size": false,
+      "enforce_tick_size": true,
+      "is_aggregate_depth": true
+    }
+  ],
+  "event_aliases": [
+    { "source_id": "", "alias": "NEW", "canonical": "ADD" },
+    { "source_id": "", "alias": "INSERT", "canonical": "ADD" },
+    { "source_id": "", "alias": "DELETE", "canonical": "CANCEL" },
+    { "source_id": "", "alias": "REMOVE", "canonical": "CANCEL" },
+    { "source_id": "", "alias": "UPDATE", "canonical": "MODIFY" },
+    { "source_id": "", "alias": "REPLACE", "canonical": "MODIFY" },
+    { "source_id": "", "alias": "EXECUTION", "canonical": "TRADE" },
+    { "source_id": "", "alias": "DEPTH_SNAPSHOT", "canonical": "SNAPSHOT" },
+    { "source_id": "", "alias": "DEPTH_UPDATE", "canonical": "SNAPSHOT" }
+  ],
+  "side_aliases": [
+    { "source_id": "", "alias": "BUY", "canonical": "BUY" },
+    { "source_id": "", "alias": "B", "canonical": "BUY" },
+    { "source_id": "", "alias": "BID", "canonical": "BUY" },
+    { "source_id": "", "alias": "SELL", "canonical": "SELL" },
+    { "source_id": "", "alias": "S", "canonical": "SELL" },
+    { "source_id": "", "alias": "ASK", "canonical": "SELL" }
+  ]
+}

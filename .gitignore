@@ -1,0 +1,21 @@
+# Build & IDE artifacts
+build/
+.cache/
+.vscode/
+*.tmp
+
+# Third-party prebuilt binaries
+third_party/
+
+# Runtime diagnostic/quarantine outputs
+diagnostics/
+quarantine/
+
+# Compiled binaries & objects
+*.exe
+*.obj
+*.o
+*.a
+*.lib
+*.dll
+*.pdb

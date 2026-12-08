@@ -1,0 +1,15 @@
+{
+  "mode": "RealTime",
+  "speed": {
+    "numerator": 1,
+    "denominator": 1
+  },
+  "simulation_time_policy": "EventTimeFollowing",
+  "initial_simulation_time_ns": null,
+  "missing_timestamp_policy": "Reject",
+  "fallback_timestamp_ns": 0,
+  "regression_policy": "Fail",
+  "max_pacing_sleep_ns": 1000000000,
+  "spin_threshold_ns": 50000,
+  "start_paused": false
+}

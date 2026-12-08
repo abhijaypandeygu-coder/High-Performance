@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "mappings": [
+    {
+      "internal_instrument_id": "EQ_NSE_RELIANCE",
+      "internal_symbol": "RELIANCE",
+      "source_identifier": "csv_historical_01",
+      "provider_identifier": "csv_dataset",
+      "source_symbol": "RELIANCE.NS",
+      "exchange": "NSE",
+      "asset_class": "EQUITY",
+      "currency": "INR",
+      "tick_size": 0.05,
+      "lot_size": 1,
+      "status": "active"
+    },
+    {
+      "internal_instrument_id": "EQ_NSE_RELIANCE",
+      "internal_symbol": "RELIANCE",
+      "source_identifier": "kite_live_01",
+      "provider_identifier": "kite_connect",
+      "source_symbol": "RELIANCE-EQ",
+      "exchange": "NSE",
+      "asset_class": "EQUITY",
+      "currency": "INR",
+      "tick_size": 0.05,
+      "lot_size": 1,
+      "status": "active"
+    },
+    {
+      "internal_instrument_id": "EQ_NASDAQ_AAPL",
+      "internal_symbol": "AAPL",
+      "source_identifier": "parquet_historical_01",
+      "provider_identifier": "databento",
+      "source_symbol": "AAPL",
+      "exchange": "NASDAQ",
+      "asset_class": "EQUITY",
+      "currency": "USD",
+      "tick_size": 0.01,
+      "lot_size": 1,
+      "status": "active"
+    }
+  ]
+}

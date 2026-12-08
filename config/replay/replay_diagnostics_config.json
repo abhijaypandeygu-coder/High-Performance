@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "failure_policy": "ContinueAndReport",
+  "lag_sampling_interval_events": 100,
+  "throughput_window_ms": 1000,
+  "max_exception_records": 10000,
+  "max_skipped_records": 10000,
+  "record_per_instrument_stats": true,
+  "record_per_event_type_stats": true,
+  "strict_accounting_reconciliation": true,
+  "export_directory": "diagnostics",
+  "export_format": "json"
+}
