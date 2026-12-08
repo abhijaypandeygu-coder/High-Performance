@@ -1167,3 +1167,38 @@ if(LOB_BUILD_BENCHMARKS)
             benchmark::benchmark
     )
 endif()
+
+# ==============================================================================
+# M04.05 | Trade Generation
+# ==============================================================================
+add_library(lob_matching_trade_generation STATIC
+    src/matching_engine/trade_generation/trade_generator.cpp
+)
+target_link_libraries(lob_matching_trade_generation
+    PUBLIC
+        lob_matching_fill_accounting
+)
+
+if(LOB_BUILD_TESTS)
+    add_executable(lob_trade_generation_unit_tests
+        tests/matching_engine/trade_generation/test_trade_generation.cpp
+        tests/matching_engine/trade_generation/test_randomized_trade_generation.cpp
+    )
+    target_link_libraries(lob_trade_generation_unit_tests
+        PRIVATE
+            lob_matching_trade_generation
+            GTest::gtest_main
+    )
+    add_test(NAME lob_trade_generation_unit_tests COMMAND lob_trade_generation_unit_tests)
+endif()
+
+if(LOB_BUILD_BENCHMARKS)
+    add_executable(lob_trade_generation_benchmarks
+        benchmarks/matching_engine/trade_generation/benchmark_trade_generation.cpp
+    )
+    target_link_libraries(lob_trade_generation_benchmarks
+        PRIVATE
+            lob_matching_trade_generation
+            benchmark::benchmark
+    )
+endif()
