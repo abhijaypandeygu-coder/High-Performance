@@ -1202,3 +1202,46 @@ if(LOB_BUILD_BENCHMARKS)
             benchmark::benchmark
     )
 endif()
+
+# ==============================================================================
+# M04.06 | Venue Policy Hooks
+# ==============================================================================
+add_library(lob_matching_venue_policy STATIC
+    src/matching_engine/venue_policy/venue_profile.cpp
+    src/matching_engine/venue_policy/venue_policy_engine.cpp
+)
+target_link_libraries(lob_matching_venue_policy
+    PUBLIC
+        lob_matching_trade_generation
+    PRIVATE
+        lob_ingestion_data_quality
+        nlohmann_json::nlohmann_json
+)
+
+if(LOB_BUILD_TESTS)
+    add_executable(lob_venue_policy_unit_tests
+        tests/matching_engine/venue_policy/test_venue_policy_rules.cpp
+        tests/matching_engine/venue_policy/test_venue_policy_integration.cpp
+    )
+    target_link_libraries(lob_venue_policy_unit_tests
+        PRIVATE
+            lob_matching_venue_policy
+            GTest::gtest_main
+    )
+    add_test(
+        NAME lob_venue_policy_unit_tests
+        COMMAND lob_venue_policy_unit_tests
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    )
+endif()
+
+if(LOB_BUILD_BENCHMARKS)
+    add_executable(lob_venue_policy_benchmarks
+        benchmarks/matching_engine/venue_policy/benchmark_venue_policy.cpp
+    )
+    target_link_libraries(lob_venue_policy_benchmarks
+        PRIVATE
+            lob_matching_venue_policy
+            benchmark::benchmark
+    )
+endif()

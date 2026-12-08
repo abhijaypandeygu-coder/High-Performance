@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "venue_id": "SIM_EXCHANGE_A",
+  "venue_name": "Simulated Exchange A",
+  "configuration_version": 1,
+  "supported_order_types": ["LIMIT", "MARKET"],
+  "supported_tif": ["GTC", "IOC", "FOK", "DAY", "GTD"],
+  "self_trade_prevention": {
+    "enabled": true,
+    "identity_scope": "ACCOUNT",
+    "action": "CANCEL_AGGRESSING"
+  },
+  "price_band": {
+    "enabled": true,
+    "reference_price_ticks": 10000,
+    "lower_band_percent": 10,
+    "upper_band_percent": 10,
+    "boundary_policy": "INCLUSIVE",
+    "missing_reference_policy": "REJECT"
+  },
+  "matching": {
+    "priority": "PRICE_TIME",
+    "quantity_increase_resets_priority": true,
+    "price_change_resets_priority": true
+  },
+  "session": {
+    "enabled": false
+  }
+}
