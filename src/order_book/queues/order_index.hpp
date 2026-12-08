@@ -42,6 +42,9 @@ public:
     OrderQueueError unregister_order(OrderHandle handle);
 
     std::size_t active_count() const noexcept { return active_.size(); }
+    const std::unordered_map<core::OrderId, IndexedOrderLocation>& entries() const noexcept {
+        return active_;
+    }
     void clear() noexcept { active_.clear(); }
     void swap(OrderIndex& other) noexcept {
         std::swap(next_generation_, other.next_generation_);

@@ -3,6 +3,7 @@ build/
 .cache/
 .vscode/
 *.tmp
+~$*
 
 # Third-party prebuilt binaries
 third_party/

@@ -991,3 +991,38 @@ if(LOB_BUILD_BENCHMARKS)
             benchmark::benchmark
     )
 endif()
+
+# ==============================================================================
+# M03.06 | Book Invariant Validation
+# ==============================================================================
+add_library(lob_order_book_validation STATIC
+    src/order_book/validation/book_invariant_validator.cpp
+)
+target_link_libraries(lob_order_book_validation
+    PUBLIC
+        lob_order_book_snapshot
+)
+
+if(LOB_BUILD_TESTS)
+    add_executable(lob_book_invariant_unit_tests
+        tests/order_book/validation/test_book_invariants_and_corruption.cpp
+        tests/order_book/validation/test_randomized_invariants.cpp
+    )
+    target_link_libraries(lob_book_invariant_unit_tests
+        PRIVATE
+            lob_order_book_validation
+            GTest::gtest_main
+    )
+    add_test(NAME lob_book_invariant_unit_tests COMMAND lob_book_invariant_unit_tests)
+endif()
+
+if(LOB_BUILD_BENCHMARKS)
+    add_executable(lob_book_invariant_benchmarks
+        benchmarks/order_book/benchmark_book_invariants.cpp
+    )
+    target_link_libraries(lob_book_invariant_benchmarks
+        PRIVATE
+            lob_order_book_validation
+            benchmark::benchmark
+    )
+endif()
