@@ -1245,3 +1245,40 @@ if(LOB_BUILD_BENCHMARKS)
             benchmark::benchmark
     )
 endif()
+
+# ==============================================================================
+# M05.01 | Order Identification
+# ==============================================================================
+add_library(lob_order_lifecycle_identity STATIC
+    src/order_lifecycle/identity/order_identity_manager.cpp
+)
+target_link_libraries(lob_order_lifecycle_identity
+    PUBLIC
+        lob_matching_venue_policy
+    PRIVATE
+        nlohmann_json::nlohmann_json
+)
+
+if(LOB_BUILD_TESTS)
+    add_executable(lob_order_identity_unit_tests
+        tests/order_lifecycle/identity/test_order_identification.cpp
+        tests/order_lifecycle/identity/test_randomized_identity.cpp
+    )
+    target_link_libraries(lob_order_identity_unit_tests
+        PRIVATE
+            lob_order_lifecycle_identity
+            GTest::gtest_main
+    )
+    add_test(NAME lob_order_identity_unit_tests COMMAND lob_order_identity_unit_tests)
+endif()
+
+if(LOB_BUILD_BENCHMARKS)
+    add_executable(lob_order_identity_benchmarks
+        benchmarks/order_lifecycle/identity/benchmark_order_identity.cpp
+    )
+    target_link_libraries(lob_order_identity_benchmarks
+        PRIVATE
+            lob_order_lifecycle_identity
+            benchmark::benchmark
+    )
+endif()
